@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root, :root[data-theme="dark"] {
+  --color-bg: 11 18 32;
+  --color-surface: 23 34 53;
+  --color-ink: 248 250 252;
+  --color-muted: 148 163 184;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-bg: 248 250 252;
+  --color-surface: 255 255 255;
+  --color-ink: 15 23 42;
+  --color-muted: 100 116 139;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-ink font-sans antialiased; transition: background-color .2s ease, color .2s ease; }
+
+/* ---- Motion & map markers (keep subtle) ---- */
+@keyframes dr-draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
+@keyframes dr-pulse { 0% { box-shadow: 0 0 0 0 rgba(129,140,248,.55); } 100% { box-shadow: 0 0 0 14px rgba(129,140,248,0); } }
+.dr-draw { stroke-dasharray: 700; animation: dr-draw 2.4s ease-out .3s both; }
+.dr-pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #F8FAFC; animation: dr-pulse 2s infinite; }
+.dr-grid { background-image: radial-gradient(rgba(148,163,184,.14) 1px, transparent 1px); background-size: 24px 24px; }
+.dr-glow { background: radial-gradient(60% 50% at 70% 30%, rgba(129,140,248,.18), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .dr-draw, .dr-pin { animation: none; } }
