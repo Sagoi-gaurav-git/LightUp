@@ -33,6 +33,7 @@ type OSMResponse = {
 function cellHash(x: number, y: number): number {
   let n = Math.imul(x, 73856093) ^ Math.imul(y, 19349663);
   n = Math.imul(n ^ (n >>> 13), 1274126177);
+
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
 }
 
@@ -183,11 +184,23 @@ async function osmLookups(
     throw new Error('No route coordinates available');
   }
 
-  const pad = 0.0003;
+  const validCoordinates = allCoordinates.filter(
+    coordinate =>
+      Number.isFinite(coordinate[0]) &&
+      Number.isFinite(coordinate[1])
+  );
 
-  const lngs = allCoordinates.map(c => c[0]);
-  const lats = allCoordinates.map(c => c[1]);
+  if (validCoordinates.length === 0) {
+    throw new Error('No valid route coordinates available');
+  }
 
+  // Expand search area around the route.
+  const pad = 0.001;
+
+  const lngs = validCoordinates.map(c => c[0]);
+  const lats = validCoordinates.map(c => c[1]);
+
+  // Overpass bbox format: south, west, north, east.
   const bbox = [
     Math.min(...lats) - pad,
     Math.min(...lngs) - pad,
@@ -195,14 +208,18 @@ async function osmLookups(
     Math.max(...lngs) + pad,
   ].join(',');
 
+  console.log('[LIGHTUP] OSM BBOX:', bbox);
+  console.log(
+    '[LIGHTUP] OSM ROUTE COORDINATES:',
+    validCoordinates.length
+  );
+
+  // Fetch all mapped highway ways and mapped street-light nodes.
+  // Lighting status is determined only from explicit OSM tags.
   const query = `
     [out:json][timeout:25];
     (
-      way["highway"]["lit"](${bbox});
-      way["highway"]["sidewalk"](${bbox});
-      way["highway"]["foot"](${bbox});
-      way["highway"~"^(footway|path|pedestrian|steps)$"](${bbox});
-
+      way["highway"](${bbox});
       node["highway"="street_lamp"](${bbox});
       node["man_made"="street_lamp"](${bbox});
     );
@@ -307,6 +324,7 @@ async function osmLookups(
     infrastructureWays: infrastructureWayCount,
     infrastructureSegments: infraLines.length,
     streetLampPoints: lampPoints.length,
+    bbox,
   });
 
   // Find the closest mapped road segment to a route coordinate.
