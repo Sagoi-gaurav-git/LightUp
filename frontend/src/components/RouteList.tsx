@@ -66,7 +66,7 @@ export default function RouteList({ data, selectedId, onSelect }: Props) {
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-semibold">Route {index + 1}
                 {route.id === fastestId && data.routes.length > 1 && <span className="ml-2 rounded bg-good/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">Fastest</span>}
-                {isConditionPick && <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">Best recorded conditions</span>}
+                {isConditionPick && <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">Best recorded conditions</span>}
               </span>
               <span className="text-lg font-bold">{mins(route.durationSeconds)}</span>
             </div>

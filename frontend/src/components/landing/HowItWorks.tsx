@@ -13,7 +13,7 @@ export default function HowItWorks() {
       <ol className="grid gap-4 md:grid-cols-4">
         {steps.map(([t, d], i) => (
           <li key={t} className="rounded-xl border border-ink/10 bg-surface p-5">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent font-bold text-bg">{i + 1}</span>
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-accent font-bold text-black">{i + 1}</span>
             <h3 className="mt-4 font-semibold">{t}</h3>
             <p className="mt-2 text-sm text-muted">{d}</p>
           </li>

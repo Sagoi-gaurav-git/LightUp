@@ -15,7 +15,7 @@ export default function Auth() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
-  if (user) return <main className="min-h-screen bg-bg px-5 py-16 text-ink"><div className="mx-auto max-w-md rounded-2xl border border-ink/10 bg-surface p-7"><Logo /><h1 className="mt-6 text-2xl font-bold">You are signed in</h1><p className="mt-2 text-sm text-muted">{user.email}</p><button onClick={() => navigate('/app')} className="mt-6 w-full rounded-xl bg-accent px-4 py-3 font-semibold text-bg">Continue to LightUp</button></div></main>;
+  if (user) return <main className="min-h-screen bg-bg px-5 py-16 text-ink"><div className="mx-auto max-w-md rounded-2xl border border-ink/10 bg-surface p-7"><Logo /><h1 className="mt-6 text-2xl font-bold">You are signed in</h1><p className="mt-2 text-sm text-muted">{user.email}</p><button onClick={() => navigate('/app')} className="mt-6 w-full rounded-xl bg-accent px-4 py-3 font-semibold text-black">Continue to LightUp</button></div></main>;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,9 +51,9 @@ export default function Auth() {
           <label className="block text-sm">Email<div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/15 px-3"><Mail size={16} className="text-muted"/><input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-transparent py-3 outline-none" placeholder="you@example.com" /></div></label>
           <label className="block text-sm">Password<div className="mt-1 flex items-center gap-2 rounded-xl border border-ink/15 px-3"><LockKeyhole size={16} className="text-muted"/><input required minLength={8} type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.target.value)} className="w-full bg-transparent py-3 outline-none" placeholder="At least 8 characters" /></div></label>
           {message && <p role="status" className="rounded-lg bg-ink/5 p-3 text-sm text-muted">{message}</p>}
-          <button disabled={!configured || busy} className="w-full rounded-xl bg-accent px-4 py-3 font-semibold text-bg disabled:opacity-50">{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
+          <button disabled={!configured || busy} className="w-full rounded-xl bg-accent px-4 py-3 font-semibold text-black disabled:opacity-50">{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
         </form>
-        <p className="mt-5 text-center text-sm text-muted">{mode === 'login' ? "Don't have an account?" : 'Already registered?'}{' '}<button onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }} className="font-semibold text-accent">{mode === 'login' ? 'Sign up' : 'Sign in'}</button></p>
+        <p className="mt-5 text-center text-sm text-muted">{mode === 'login' ? "Don't have an account?" : 'Already registered?'}{' '}<button onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setMessage(''); }} className="font-semibold text-brand">{mode === 'login' ? 'Sign up' : 'Sign in'}</button></p>
       </section>
     </div>
   </main>;

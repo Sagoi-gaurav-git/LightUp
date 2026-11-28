@@ -245,7 +245,7 @@ export default function Admin() {
                   <button
                     disabled={busyId === r.id}
                     onClick={() => moderate(r, 'approved')}
-                    className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg disabled:opacity-50"
+                    className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-black disabled:opacity-50"
                   >
                     Approve
                   </button>

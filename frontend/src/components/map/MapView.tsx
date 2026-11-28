@@ -100,7 +100,7 @@ export default function MapView({
 
       if (place) {
         markers.current[k] = new maplibregl.Marker({
-          element: pin(k === 's' ? '#F8FAFC' : '#818CF8'),
+          element: pin(k === 's' ? '#F8FAFC' : '#FACC15'),
         })
           .setLngLat([place.lng, place.lat])
           .addTo(m);
@@ -171,7 +171,7 @@ export default function MapView({
           'line-color': [
             'case',
             ['get', 'selected'],
-            '#6366F1',
+            '#FACC15',
             '#475569',
           ],
         },
@@ -195,7 +195,7 @@ export default function MapView({
           'line-color': [
             'case',
             ['get', 'selected'],
-            '#6366F1',
+            '#FACC15',
             '#475569',
           ],
         },

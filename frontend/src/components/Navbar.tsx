@@ -9,7 +9,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-20 border-b border-ink/10 bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <Link to="/" aria-label="LIGHTUP home"><Logo size={26} /></Link>
+        <Link to="/" aria-label="LIGHTUP home"><Logo size={38} /></Link>
         <nav className="hidden gap-7 text-sm text-muted md:flex">
           <a href="#solution" className="hover:text-ink">Features</a>
           <a href="#how-it-works" className="hover:text-ink">How it works</a>
