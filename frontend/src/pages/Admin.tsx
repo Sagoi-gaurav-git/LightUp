@@ -147,7 +147,7 @@ export default function Admin() {
           >
             <ArrowLeft size={15} /> Map
           </Link>
-          <Logo />
+          <Logo size={64} />
         </div>
 
         <h1 className="mt-8 flex items-center gap-2 text-3xl font-bold">
@@ -181,7 +181,7 @@ export default function Admin() {
             {reports.map((r) => (
               <article
                 key={r.id}
-                className="rounded-2xl border border-ink/10 bg-surface p-5"
+                className="rounded-2xl border hairline bg-surface p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -245,7 +245,7 @@ export default function Admin() {
                   <button
                     disabled={busyId === r.id}
                     onClick={() => moderate(r, 'approved')}
-                    className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-black disabled:opacity-50"
+                    className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-onaccent disabled:opacity-50"
                   >
                     Approve
                   </button>
@@ -253,7 +253,7 @@ export default function Admin() {
                   <button
                     disabled={busyId === r.id}
                     onClick={() => moderate(r, 'rejected')}
-                    className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold disabled:opacity-50"
+                    className="rounded-lg border hairline px-4 py-2 text-sm font-semibold disabled:opacity-50"
                   >
                     Reject
                   </button>

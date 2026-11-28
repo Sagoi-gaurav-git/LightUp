@@ -1,5 +1,6 @@
 import Section from '../Section';
 import Button from '../Button';
+import { Link } from 'react-router-dom';
 
 const tech = [
   ['React + TypeScript', 'Typed, component-based interface'],
@@ -12,9 +13,9 @@ const tech = [
 export function Demo() {
   return (
     <Section eyebrow="Product demonstration" title="See the working app, not a mockup.">
-      <div className="rounded-xl border border-dashed border-ink/20 p-8 text-muted">
-        <p>Screenshots will be added here only when the matching features are built and running. Until then, the live app is the demonstration.</p>
-        <div className="mt-5"><Button to="/app">Open the app</Button></div>
+      <div data-sc-in className="border border-dashed border-accent/30 p-8 text-muted md:p-12">
+        <p className="max-w-2xl text-lg">Screenshots will be added here only when the matching features are built and running. Until then, the live app is the demonstration.</p>
+        <div className="mt-8"><Button to="/app">Open the app</Button></div>
       </div>
     </Section>
   );
@@ -23,10 +24,10 @@ export function Demo() {
 export function Technology() {
   return (
     <Section id="technology" eyebrow="Technology" title="Built on open, well-understood tools." alt>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ul data-sc-stagger className="border-t hairline">
         {tech.map(([n, d]) => (
-          <li key={n} className="rounded-xl border border-ink/10 bg-surface p-4">
-            <p className="font-semibold">{n}</p><p className="mt-1 text-sm text-muted">{d}</p>
+          <li key={n} data-sc-in data-sc-spotlight className="flex flex-col justify-between gap-2 border-b hairline py-6 md:flex-row md:items-baseline">
+            <p className="font-display text-2xl font-bold tracking-tight md:text-3xl">{n}</p><p className="meta text-muted">{d}</p>
           </li>
         ))}
       </ul>
@@ -50,9 +51,12 @@ export function Impact() {
 
 export function FinalCTA() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-24 text-center">
-      <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Make Every Street More Informed.</h2>
-      <div className="mt-8"><Button to="/app">Start Exploring LIGHTUP</Button></div>
+    <section className="cine grain border-t hairline">
+      <div className="cine-glow" /><div className="cone opacity-70" />
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-12 px-5 py-28 md:flex-row md:items-end md:justify-between md:px-8 md:py-44">
+        <h2 data-sc-kinetic className="display display-md max-w-[14ch]" style={{ color: '#FFF2B0' }}>Make Every Street More Informed.</h2>
+        <Link to="/app" data-sc-magnet="0.25" className="grid h-40 w-40 shrink-0 place-items-center rounded-full border border-gold/50 text-center font-display text-lg font-semibold uppercase leading-tight text-gold transition-all duration-700 ease-lux hover:bg-gold hover:text-black hover:shadow-[0_0_80px_-10px_rgba(255,202,69,.8)]">Start Exploring<br />LIGHTUP</Link>
+      </div>
     </section>
   );
 }

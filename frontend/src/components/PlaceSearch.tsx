@@ -29,14 +29,14 @@ export default function PlaceSearch({ placeholder, value, onSelect }: Props) {
   return (
     <div className="relative">
       <input value={text} onChange={e => setText(e.target.value)} placeholder={placeholder} aria-label={placeholder}
-        className="w-full rounded-lg border border-ink/10 bg-bg px-3 py-2.5 text-sm placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent" />
+        className="w-full rounded-xl border hairline bg-surface/60 px-3.5 py-3 text-sm placeholder:text-muted" />
       {busy && <span className="absolute right-3 top-3 h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />}
       {error && <p className="mt-1 text-xs text-warn">{error}</p>}
       {results.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-ink/10 bg-surface text-sm shadow-xl">
+        <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-xl border hairline bg-surface text-sm shadow-2xl shadow-black/50">
           {results.map((r, i) => (
-            <li key={i}><button className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-ink/5"
-              onClick={() => { onSelect(r); setResults([]); }}><MapPin size={14} className="mt-0.5 shrink-0 text-brand" /><span>{r.label}</span></button></li>
+            <li key={i}><button className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-accent/10"
+              onClick={() => { onSelect(r); setResults([]); }}><MapPin size={14} className="mt-0.5 shrink-0 text-accent" /><span>{r.label}</span></button></li>
           ))}
         </ul>
       )}

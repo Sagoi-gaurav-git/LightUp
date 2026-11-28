@@ -1,18 +1,8 @@
-// LightUp logo: badge mark (PNG, transparent) + "LightUp" wordmark.
-export function LogoMark({ size = 28, className = '' }: { size?: number; className?: string }) {
-  return <img src="/logo-mark.png" width={size} height={size} alt="" className={className} />;
-}
-
+// Official LightUp logo (transparent PNG, original proportions). `size` is the rendered height in px.
 type Props = { size?: number; wordmark?: boolean; className?: string };
-export default function Logo({ size = 28, wordmark = true, className = '' }: Props) {
+export default function Logo({ size = 56, className = '' }: Props) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <LogoMark size={size} />
-      {wordmark && (
-        <span className="font-extrabold italic leading-none tracking-tight" style={{ fontSize: size * 0.7 }}>
-          <span className="text-brand">Light</span>Up
-        </span>
-      )}
-    </span>
+    <img src="/logo.png" alt="LightUp, Illuminate Women's Safety" height={size} width={Math.round(size * 0.92)}
+      style={{ height: size, width: 'auto' }} className={`select-none object-contain ${className}`} draggable={false} />
   );
 }
