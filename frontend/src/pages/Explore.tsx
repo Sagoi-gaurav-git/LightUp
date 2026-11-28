@@ -5,6 +5,7 @@ import Logo from '../components/Logo';
 import MapView from '../components/map/MapView';
 import PlaceSearch from '../components/PlaceSearch';
 import RouteList from '../components/RouteList';
+import LightingLegend from '../components/LightingLegend';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { useRoutes } from '../hooks/useRoutes';
 import type { Place } from '../types/geo';
@@ -26,6 +27,7 @@ export default function Explore() {
   const [start, setStart] = useState<Place | null>(null);
   const [end, setEnd] = useState<Place | null>(null);
   const [mapError, setMapError] = useState(false);
+  const [showLamps, setShowLamps] = useState(true);
   const routing = useRoutes();
   const { clear } = routing;
 
@@ -54,18 +56,19 @@ export default function Explore() {
   return (
     <div className="relative h-screen w-screen">
       <MapView start={start} end={end} onMapClick={handleMapClick} onMapError={onMapError}
-        routes={routing.data?.routes} selectedRouteId={routing.selectedId} />
+        routes={routing.data?.routes} selectedRouteId={routing.selectedId}
+        lamps={routing.data?.lamps} hazards={routing.data?.hazards} showLamps={showLamps} />
 
-      <div className="absolute left-3 right-3 top-3 max-h-[88vh] max-w-sm overflow-y-auto rounded-2xl border border-ink/10 bg-bg/95 shadow-2xl shadow-black/40 backdrop-blur md:left-4 md:top-4">
-        <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
-          <Logo size={24} />
+      <div className="panel absolute left-3 right-3 top-3 max-h-[88vh] max-w-sm overflow-y-auto rounded-2xl md:left-4 md:top-4">
+        <div className="flex items-center justify-between border-b hairline px-4 py-2">
+          <Link to="/" aria-label="LightUp home"><Logo size={46} /></Link>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} className="flex h-8 w-8 items-center justify-center rounded-lg border border-ink/10 text-ink hover:bg-ink/5">
+            <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} className="flex h-8 w-8 items-center justify-center rounded-lg border hairline text-ink transition hover:border-accent hover:text-accent">
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
             <Link to="/reports" className="text-xs text-muted hover:text-ink">Reports</Link>
-            {isAdmin && <Link to="/admin" className="text-xs text-brand hover:underline">Admin</Link>}
-            {user ? <button onClick={() => void signOut()} className="text-xs text-muted hover:text-ink">Sign out</button> : <Link to="/auth" className="text-xs text-brand hover:underline">Sign in</Link>}
+            {isAdmin && <Link to="/admin" className="text-xs text-accent hover:underline">Admin</Link>}
+            {user ? <button onClick={() => void signOut()} className="text-xs text-muted hover:text-ink">Sign out</button> : <Link to="/auth" className="text-xs text-accent hover:underline">Sign in</Link>}
             <Link to="/" className="flex items-center gap-1 text-xs text-muted hover:text-ink"><ArrowLeft size={13} />Home</Link>
           </div>
         </div>
@@ -75,8 +78,8 @@ export default function Explore() {
             {/* start-to-destination timeline */}
             <div className="flex flex-col items-center pt-3.5">
               <span className="h-3 w-3 rounded-full border-2 border-ink bg-bg" />
-              <span className="my-1 w-px flex-1 bg-ink/20" />
-              <span className="h-3 w-3 rounded-full bg-accent" />
+              <span className="my-1 w-px flex-1 bg-accent/30" />
+              <span className="h-3 w-3 rounded-full bg-accent shadow-[0_0_12px_rgb(var(--color-accent)/.8)]" />
             </div>
             <div className="min-w-0 flex-1 space-y-2">
               <PlaceSearch placeholder="Start location" value={start} onSelect={pickStart} />
@@ -85,23 +88,24 @@ export default function Explore() {
           </div>
 
           <button onClick={locate} disabled={loading}
-            className="flex items-center gap-1.5 text-xs font-medium text-brand hover:underline disabled:opacity-60">
+            className="flex items-center gap-1.5 text-xs font-medium text-accent hover:underline disabled:opacity-60">
             <LocateFixed size={14} />{loading ? 'Locating…' : 'Use my location as start'}
           </button>
           {error && <p className="text-xs text-warn">{error}</p>}
 
           <button onClick={() => start && end && routing.search(start, end)} disabled={!start || !end || routing.loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-black transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-40">
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-semibold text-onaccent transition-all duration-500 hover:shadow-[0_0_32px_-4px_rgb(var(--glow)/.7)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:shadow-none">
             <Footprints size={16} />{routing.loading ? 'Finding routes…' : 'Find walking routes'}
           </button>
           {routing.error && <p role="alert" className="rounded-md bg-hazard/10 px-2 py-1.5 text-xs text-hazard">{routing.error}</p>}
+          {routing.data && <LightingLegend data={routing.data} show={showLamps} onToggle={setShowLamps} />}
           {routing.data && <RouteList data={routing.data} selectedId={routing.selectedId} onSelect={routing.setSelectedId} />}
           {!routing.data && !routing.error && <p className="text-[11px] text-muted">Tip: you can also tap the map to drop a start, then a destination.</p>}
         </div>
       </div>
 
       {mapError && (
-        <div role="status" className="absolute bottom-8 left-1/2 flex max-w-sm -translate-x-1/2 items-center gap-2 rounded-lg border border-warn/40 bg-bg/95 px-3 py-2 text-xs text-warn">
+        <div role="status" className="absolute bottom-8 left-1/2 flex max-w-sm -translate-x-1/2 items-center gap-2 rounded-lg panel border-warn/40 px-3 py-2 text-xs text-warn">
           <AlertTriangle size={14} className="shrink-0" />Some map tiles failed to load. Check your internet connection or ad blocker, then refresh.
         </div>
       )}

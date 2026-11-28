@@ -11,7 +11,7 @@ const lightingLabels: Record<Lighting, string> = {
   failure: 'Lighting problem', unknown: 'Unknown',
 };
 const lightingColors: Record<Lighting, string> = {
-  lit: 'bg-good', limited: 'bg-warn', unlit: 'bg-hazard', failure: 'bg-hazard', unknown: 'bg-ink/20',
+  lit: 'bg-accent', limited: 'bg-warn', unlit: 'bg-hazard', failure: 'bg-hazard', unknown: 'bg-ink/20',
 };
 
 function AssessmentDetails({ assessment }: { assessment: Assessment }) {
@@ -62,13 +62,13 @@ export default function RouteList({ data, selectedId, onSelect }: Props) {
         const isConditionPick = route.id === data.recommendation?.conditionId && route.id !== fastestId;
         return (
           <button key={route.id} onClick={() => onSelect(route.id)} aria-pressed={selected}
-            className={`w-full rounded-lg border p-3 text-left transition ${selected ? 'border-accent bg-accent/10' : 'border-ink/10 hover:bg-ink/5'}`}>
+            className={`w-full rounded-xl border p-3.5 text-left transition-all duration-500 ease-lux ${selected ? 'border-accent bg-accent/10 shadow-[0_0_28px_-10px_rgb(var(--glow)/.6)]' : 'hairline hover:border-accent/50 hover:bg-accent/5'}`}>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-semibold">Route {index + 1}
+              <span className="font-display font-bold tracking-tight">Route {index + 1}
                 {route.id === fastestId && data.routes.length > 1 && <span className="ml-2 rounded bg-good/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">Fastest</span>}
-                {isConditionPick && <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">Best recorded conditions</span>}
+                {isConditionPick && <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">Best recorded conditions</span>}
               </span>
-              <span className="text-lg font-bold">{mins(route.durationSeconds)}</span>
+              <span className="font-display text-xl font-bold">{mins(route.durationSeconds)}</span>
             </div>
             <div className="mt-1 text-xs text-muted">{km(route.distanceMeters)} · walking</div>
             <div className="mt-2 h-1 rounded bg-ink/10"><div className="h-1 rounded bg-accent" style={{ width: `${(route.durationSeconds / longest) * 100}%` }} /></div>

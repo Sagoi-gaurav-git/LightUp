@@ -2,6 +2,9 @@
 export type Lighting = 'lit' | 'limited' | 'unlit' | 'failure' | 'unknown';
 export type Infrastructure = 'present' | 'limited' | 'unknown';
 
+export interface Lamp { lng: number; lat: number; state: 'working' | 'dim' | 'out'; simulated: boolean }
+export interface MapHazard { lng: number; lat: number; severity: number; label: string; simulated: boolean }
+
 export interface Assessment {
   score: number;
   penalty: number;
@@ -34,7 +37,10 @@ export interface RoutesResponse {
   provider: 'openrouteservice' | 'demo';
   alternativesAvailable: boolean;
   isSynthetic: boolean;
-  lightingSource: 'osm' | 'demo' | 'unavailable';
+  lightingSource: 'osm' | 'demo' | 'unavailable' | 'simulated' | 'osm+simulated';
+  dataSimulated?: boolean;
+  lamps?: Lamp[];
+  hazards?: MapHazard[];
   recommendation?: Recommendation;
   notice?: string;
 }
