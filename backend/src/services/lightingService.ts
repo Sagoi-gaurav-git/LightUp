@@ -29,9 +29,17 @@ type OSMResponse = {
   elements?: OSMElement[];
 };
 
-// DEMO data is synthetic and must never be represented as real observations.
+// --------------------------------------------------
+// DEMO DATA
+// Synthetic data for testing only.
+// Never represent it as actual street observations.
+// --------------------------------------------------
+
 function cellHash(x: number, y: number): number {
-  let n = Math.imul(x, 73856093) ^ Math.imul(y, 19349663);
+  let n =
+    Math.imul(x, 73856093) ^
+    Math.imul(y, 19349663);
+
   n = Math.imul(n ^ (n >>> 13), 1274126177);
 
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
@@ -67,6 +75,10 @@ const demoInfrastructure = (
       ? 'limited'
       : 'unknown';
 };
+
+// --------------------------------------------------
+// OPENSTREETMAP DATA CONVERSION
+// --------------------------------------------------
 
 function fromOsmLighting(lit?: string): Lighting {
   if (!lit) return 'unknown';
@@ -114,6 +126,10 @@ function fromOsmInfrastructure(
   return 'unknown';
 }
 
+// --------------------------------------------------
+// OVERPASS API
+// --------------------------------------------------
+
 const OVERPASS_ENDPOINTS = [
   'https://ovp.dresel.systems/api-as/interpreter',
   'https://overpass.private.coffee/api/interpreter',
@@ -151,9 +167,13 @@ async function fetchOverpass(
         throw new Error('Invalid Overpass response');
       }
 
-      console.log('[LIGHTUP] Overpass request successful:', endpoint);
+      console.log(
+        '[LIGHTUP] Overpass request successful:',
+        endpoint
+      );
 
       return data;
+
     } catch (error) {
       lastError = error instanceof Error
         ? error
@@ -169,12 +189,17 @@ async function fetchOverpass(
   throw lastError;
 }
 
+// --------------------------------------------------
+// OSM LOOKUPS
+// --------------------------------------------------
+
 async function osmLookups(
   routes: RouteResult[]
 ): Promise<{
   lighting: LightingLookup;
   infrastructure: (lng: number, lat: number) => Infrastructure;
   streetLights: [number, number][];
+  hasLightingData: boolean;
 }> {
   const allCoordinates = routes.flatMap(
     route => route.geometry.coordinates
@@ -200,7 +225,7 @@ async function osmLookups(
   const lngs = validCoordinates.map(c => c[0]);
   const lats = validCoordinates.map(c => c[1]);
 
-  // Overpass bbox format: south, west, north, east.
+  // Overpass bbox: south, west, north, east.
   const bbox = [
     Math.min(...lats) - pad,
     Math.min(...lngs) - pad,
@@ -209,13 +234,12 @@ async function osmLookups(
   ].join(',');
 
   console.log('[LIGHTUP] OSM BBOX:', bbox);
+
   console.log(
     '[LIGHTUP] OSM ROUTE COORDINATES:',
     validCoordinates.length
   );
 
-  // Fetch all mapped highway ways and mapped street-light nodes.
-  // Lighting status is determined only from explicit OSM tags.
   const query = `
     [out:json][timeout:25];
     (
@@ -234,7 +258,7 @@ async function osmLookups(
 
   const elements = data.elements ?? [];
 
-  // Extract individual street-light locations.
+  // Extract street-light locations.
   for (const element of elements) {
     const isStreetLamp =
       element.tags?.highway === 'street_lamp' ||
@@ -250,7 +274,7 @@ async function osmLookups(
     }
   }
 
-  // Extract road lighting and pedestrian infrastructure.
+  // Extract road lighting and infrastructure.
   for (const way of elements) {
     if (way.type !== 'way') continue;
 
@@ -286,7 +310,7 @@ async function osmLookups(
         current.lat,
       ];
 
-      if (light !== null) {
+      if (light !== null && light !== 'unknown') {
         lightLines.push({
           a,
           b,
@@ -304,7 +328,6 @@ async function osmLookups(
     }
   }
 
-  // Diagnostic information for Render logs.
   const lightingWayCount = elements.filter(
     element =>
       element.type === 'way' &&
@@ -327,7 +350,7 @@ async function osmLookups(
     bbox,
   });
 
-  // Find the closest mapped road segment to a route coordinate.
+  // Find the closest mapped road segment.
   const nearest = <T extends Lighting | Infrastructure>(
     lines: OSMLine[],
     fallback: T
@@ -357,19 +380,31 @@ async function osmLookups(
 
   return {
     lighting: nearest<Lighting>(lightLines, 'unknown'),
+
     infrastructure: nearest<Infrastructure>(
       infraLines,
       'unknown'
     ),
+
     streetLights: lampPoints,
+
+    hasLightingData: lightLines.length > 0,
   };
 }
+
+// --------------------------------------------------
+// MAIN LIGHTING FUNCTION
+// --------------------------------------------------
 
 export async function getLighting(
   routes: RouteResult[],
   demo: boolean
 ): Promise<LightingData> {
+
+  // 1. Manually requested demo mode.
   if (demo) {
+    console.log('[LIGHTUP] Manual DEMO mode enabled');
+
     return {
       lookup: demoLighting,
       infrastructureLookup: demoInfrastructure,
@@ -379,7 +414,26 @@ export async function getLighting(
   }
 
   try {
+    // 2. Try real OpenStreetMap data.
     const lookups = await osmLookups(routes);
+
+    // 3. If no explicit lighting segments exist,
+    // use synthetic demo data for testing.
+    if (!lookups.hasLightingData) {
+      console.warn(
+        '[LIGHTUP] No OSM lighting data found. Using DEMO data.'
+      );
+
+      return {
+        lookup: demoLighting,
+        infrastructureLookup: demoInfrastructure,
+        streetLights: [],
+        source: 'demo',
+      };
+    }
+
+    // 4. Real OSM lighting data is available.
+    console.log('[LIGHTUP] Using OSM lighting data');
 
     return {
       lookup: lookups.lighting,
@@ -387,17 +441,19 @@ export async function getLighting(
       streetLights: lookups.streetLights,
       source: 'osm',
     };
+
   } catch (error) {
+    // 5. OSM API failed. Use demo data.
     console.warn(
-      '[LIGHTUP] OpenStreetMap condition lookup failed:',
+      '[LIGHTUP] OSM failed. Using DEMO data:',
       error instanceof Error ? error.message : error
     );
 
     return {
-      lookup: () => 'unknown',
-      infrastructureLookup: () => 'unknown',
+      lookup: demoLighting,
+      infrastructureLookup: demoInfrastructure,
       streetLights: [],
-      source: 'unavailable',
+      source: 'demo',
     };
   }
 }
