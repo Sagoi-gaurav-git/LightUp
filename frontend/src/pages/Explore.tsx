@@ -64,8 +64,8 @@ export default function Explore() {
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
             <Link to="/reports" className="text-xs text-muted hover:text-ink">Reports</Link>
-            {isAdmin && <Link to="/admin" className="text-xs text-accent hover:underline">Admin</Link>}
-            {user ? <button onClick={() => void signOut()} className="text-xs text-muted hover:text-ink">Sign out</button> : <Link to="/auth" className="text-xs text-accent hover:underline">Sign in</Link>}
+            {isAdmin && <Link to="/admin" className="text-xs text-brand hover:underline">Admin</Link>}
+            {user ? <button onClick={() => void signOut()} className="text-xs text-muted hover:text-ink">Sign out</button> : <Link to="/auth" className="text-xs text-brand hover:underline">Sign in</Link>}
             <Link to="/" className="flex items-center gap-1 text-xs text-muted hover:text-ink"><ArrowLeft size={13} />Home</Link>
           </div>
         </div>
@@ -85,13 +85,13 @@ export default function Explore() {
           </div>
 
           <button onClick={locate} disabled={loading}
-            className="flex items-center gap-1.5 text-xs font-medium text-accent hover:underline disabled:opacity-60">
+            className="flex items-center gap-1.5 text-xs font-medium text-brand hover:underline disabled:opacity-60">
             <LocateFixed size={14} />{loading ? 'Locating…' : 'Use my location as start'}
           </button>
           {error && <p className="text-xs text-warn">{error}</p>}
 
           <button onClick={() => start && end && routing.search(start, end)} disabled={!start || !end || routing.loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-bg transition hover:bg-indigo-300 disabled:cursor-not-allowed disabled:opacity-40">
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-semibold text-black transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-40">
             <Footprints size={16} />{routing.loading ? 'Finding routes…' : 'Find walking routes'}
           </button>
           {routing.error && <p role="alert" className="rounded-md bg-hazard/10 px-2 py-1.5 text-xs text-hazard">{routing.error}</p>}

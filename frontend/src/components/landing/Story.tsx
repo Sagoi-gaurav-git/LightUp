@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 const Card = ({ icon, title, text }: { icon: ReactNode; title: string; text: string }) => (
   <div className="rounded-xl border border-ink/10 bg-surface p-5 transition hover:-translate-y-0.5 hover:border-accent/50">
-    <div className="mb-3 text-accent">{icon}</div>
+    <div className="mb-3 text-brand">{icon}</div>
     <h3 className="font-semibold">{title}</h3>
     <p className="mt-2 text-sm text-muted">{text}</p>
   </div>

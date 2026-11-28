@@ -36,7 +36,7 @@ export default function PlaceSearch({ placeholder, value, onSelect }: Props) {
         <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-ink/10 bg-surface text-sm shadow-xl">
           {results.map((r, i) => (
             <li key={i}><button className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-ink/5"
-              onClick={() => { onSelect(r); setResults([]); }}><MapPin size={14} className="mt-0.5 shrink-0 text-accent" /><span>{r.label}</span></button></li>
+              onClick={() => { onSelect(r); setResults([]); }}><MapPin size={14} className="mt-0.5 shrink-0 text-brand" /><span>{r.label}</span></button></li>
           ))}
         </ul>
       )}

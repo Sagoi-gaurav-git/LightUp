@@ -7,7 +7,7 @@ type Props = { to: string; variant?: 'primary' | 'ghost'; children: ReactNode };
 export default function Button({ to, variant = 'primary', children }: Props) {
   const base = 'inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
   const style = variant === 'primary'
-    ? 'bg-accent text-bg hover:bg-indigo-300'
+    ? 'bg-accent text-black hover:bg-yellow-300'
     : 'border border-ink/15 text-ink hover:bg-ink/5';
   const cls = `${base} ${style}`;
   return to.startsWith('#')
